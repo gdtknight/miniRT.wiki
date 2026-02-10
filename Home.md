@@ -1,101 +1,36 @@
-# miniRT Wiki - 홈
+# miniRT Wiki
 
-환영합니다! miniRT는 C 언어와 MinilibX로 구현한 고성능 레이 트레이싱 렌더러입니다.
-
-## 📚 목차
-
-### 시작하기
-- **[01. 프로그램 개요](01-프로그램-개요)** - 프로젝트 소개 및 주요 기능
-- **[02. 빠른 시작 가이드](02-빠른-시작-가이드)** - 설치, 빌드, 실행 방법
-- **[03. 씬 파일 형식](03-씬-파일-형식)** - .rt 파일 작성 방법
-
-### 핵심 개념
-- **[04. 레이 트레이싱 알고리즘](04-레이-트레이싱-알고리즘)** - 광선 추적의 기본 원리 및 BVH 가속 구조
-- **[05. 조명 시스템](05-조명-시스템)** - Phong 조명 및 그림자
-
-### 사용 가이드
-- **[06. 인터랙티브 컨트롤](06-인터랙티브-컨트롤)** - 키보드 조작 및 실시간 제어
-
-### 참고 자료
-- **[07. FAQ](07-FAQ)** - 자주 묻는 질문
-- **[08. 버전 히스토리](08-버전-히스토리)** - 프로젝트 버전별 변경 사항
+C로 작성한 실시간 인터랙티브 레이트레이서. BVH 가속 구조, Phong 조명, 소프트 섀도우를 지원합니다.
 
 ---
 
-## 🚀 빠른 링크
+## 목차
 
-### 설치 및 실행
+| 페이지 | 설명 |
+|--------|------|
+| [Architecture](Architecture) | 전체 아키텍처 및 렌더링 파이프라인 |
+| [Data-Structures](Data-Structures) | 핵심 자료구조 (t_scene, t_object, t_ray 등) |
+| [Module-Parser](Module-Parser) | .rt 파일 파서 모듈 |
+| [Module-Render](Module-Render) | 렌더링 루프 및 메트릭 수집 |
+| [Module-Spatial](Module-Spatial) | BVH 공간 가속 구조 |
+| [Module-Lighting](Module-Lighting) | Phong 조명 및 그림자 시스템 |
+| [Module-Ray](Module-Ray) | 광선-오브젝트 교차 판정 |
+| [Module-Window](Module-Window) | MiniLibX 윈도우 및 이벤트 |
+| [Module-HUD](Module-HUD) | HUD 오버레이 및 키가이드 |
+| [Scene-Format](Scene-Format) | .rt 씬 파일 상세 스펙 |
+| [Build-Guide](Build-Guide) | 빌드 및 설치 가이드 |
+| [Performance](Performance) | 벤치마크 결과 및 최적화 히스토리 |
+| [CHANGELOG](CHANGELOG) | 버전별 변경 이력 |
+
+---
+
+## 빠른 시작
+
 ```bash
-git clone <repository>
+git clone --recursive https://github.com/gdtknight/miniRT.git
 cd miniRT
 make
-./miniRT scenes/test_simple.rt
+./miniRT scenes/valid/valid_smoke_simple.rt
 ```
 
-### 주요 키보드 컨트롤
-- **W/A/S/D** - 카메라 이동
-- **E/C** - 카메라 회전
-- **H** - HUD 표시/숨김
-- **ESC** - 종료
-
-자세한 내용은 [인터랙티브 컨트롤](06-인터랙티브-컨트롤)을 참조하세요.
-
----
-
-## 📖 학습 순서
-
-처음 시작하는 분들을 위한 권장 학습 순서입니다:
-
-1. **[01. 프로그램 개요](01-프로그램-개요)** - 프로젝트 이해하기
-2. **[02. 빠른 시작 가이드](02-빠른-시작-가이드)** - 프로그램 실행해보기
-3. **[03. 씬 파일 형식](03-씬-파일-형식)** - 장면 파일 작성하기
-4. **[04. 레이 트레이싱 알고리즘](04-레이-트레이싱-알고리즘)** - 핵심 알고리즘 이해하기
-5. **[05. 조명 시스템](05-조명-시스템)** - 조명 및 그림자 이해하기
-6. **[06. 인터랙티브 컨트롤](06-인터랙티브-컨트롤)** - 키보드 조작 및 실시간 제어
-
----
-
-## 🎯 주요 특징
-
-### ✨ 렌더링
-- 구체, 평면, 원기둥 렌더링
-- Phong 조명 모델 (Ambient + Diffuse + Specular)
-- Soft Shadows (부드러운 그림자)
-- 적응형 Shadow Bias
-
-### ⚡ 성능
-- BVH 가속 구조로 2-10배 렌더링 속도 향상 (v2.1.0)
-- 디바운싱 렌더링으로 90% 이상 불필요한 렌더링 제거 (v2.1.0)
-- 프리뷰 모드로 즉각적인 시각적 피드백
-- 적응형 품질 제어
-
-### 🎮 인터랙티브
-- 실시간 카메라 이동 및 회전
-- 객체 선택 및 이동
-- 광원 위치 조정
-- HUD 정보 표시
-
-### 🛠️ 품질
-- 42 Norminette 100% 준수
-- 메모리 누수 0
-- 포괄적인 테스트 (40개 장면)
-
----
-
-## 🔗 외부 링크
-
-- **GitHub 저장소**: [miniRT](https://github.com/YOUR_USERNAME/miniRT)
-- **42 Norminette**: [GitHub](https://github.com/42School/norminette)
-
----
-
-## 📝 기여
-
-문서 개선 사항이나 오류를 발견하시면:
-- GitHub Issues로 제보해 주세요
-- Pull Request로 직접 수정해 주세요
-
----
-
-**Last Updated**: 2026-01  
-**Version**: 2.1.0
+조작법, 씬 파일 형식 등 자세한 내용은 각 Wiki 페이지를 참조하세요.
