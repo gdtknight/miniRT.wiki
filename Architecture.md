@@ -110,7 +110,7 @@ trace_ray(scene, ray)
 |------|--------|------|
 | parser/ | 14 | .rt 파일 파싱 |
 | render/ | 11 | 렌더 루프, 카메라, 메트릭 |
-| spatial/ | 8 | BVH 구축/순회, AABB |
+| spatial/ | 10 | BVH 구축/순회, AABB |
 | lighting/ | 5 | Phong 조명, 그림자 |
 | hud/ | 15 | HUD 오버레이 |
 | window/ | 14 | 윈도우, 키 이벤트 |
@@ -120,9 +120,3 @@ trace_ray(scene, ray)
 | scene/ | 3 | 씬 관리 |
 | keyguide/ | 4 | 키가이드 |
 | utils/ | 3 | 에러, 타이머 |
-
----
-
-**Version**: v2.3.0  
-**Last Updated**: 2026-02-11  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.3.0/docs)
