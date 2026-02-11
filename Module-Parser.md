@@ -99,3 +99,9 @@ typedef struct s_line_reader
 - sp, pl, cy는 0개 이상
 - 빈 줄과 `#` 주석은 무시
 - 각 줄의 식별자 뒤 추가 토큰은 에러
+
+---
+
+**Version**: v2.3.0  
+**Last Updated**: 2026-02-11  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.3.0/docs)

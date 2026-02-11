@@ -101,3 +101,9 @@ double calculate_shadow_bias(t_vec3 normal, t_vec3 light_dir, double base_bias)
 | objects < 5 | brute-force 순회 |
 
 Any-hit는 첫 번째 차폐 발견 시 즉시 종료하므로, 가장 가까운 교차를 찾을 필요가 없어 일반 BVH 순회보다 빠릅니다.
+
+---
+
+**Version**: v2.3.0  
+**Last Updated**: 2026-02-11  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.3.0/docs)

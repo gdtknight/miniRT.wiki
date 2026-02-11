@@ -116,3 +116,9 @@ switch (obj->type)
 ```
 
 모든 교차 함수는 가장 가까운 양의 `t` 값(EPSILON 이상)을 찾아 `t_hit` 구조체에 기록합니다.
+
+---
+
+**Version**: v2.3.0  
+**Last Updated**: 2026-02-11  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.3.0/docs)
