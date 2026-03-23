@@ -131,9 +131,3 @@ LQ preview: `debounce_on_input()` 호출 시 상태와 무관하게 `debounce_ch
 | | `tests_skipped` | AABB 스킵된 테스트 수 |
 
 메트릭은 HUD에 실시간 표시됩니다. `RENDER_ENABLE_METRICS_PRINT` 플래그 설정 시 콘솔에도 출력됩니다.
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

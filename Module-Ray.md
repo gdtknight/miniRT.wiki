@@ -146,9 +146,3 @@ if (obj->type == OBJ_CONE)      → 원뿔 교차
 ```
 
 모든 교차 함수는 가장 가까운 양의 `t` 값(RAY_T_MIN 이상)을 찾아 `t_hit` 구조체에 기록합니다. 교차 성공 시 `hit->obj`에 오브젝트 포인터가 설정됩니다.
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

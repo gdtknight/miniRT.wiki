@@ -125,9 +125,3 @@ trace_ray(scene, ray)
 | scene/ | 3 | 씬 관리 |
 | metrics/ | 4 | 프레임 시간, 레이/BVH 카운터 |
 | utils/ | 3 | 에러, 포맷 헬퍼, 타이머 |
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

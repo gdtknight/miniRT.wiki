@@ -134,9 +134,3 @@ miniRT는 프레임마다 다음 메트릭을 자동 수집합니다:
 1. **S2 regression 해소**: Shadow BVH any-hit의 소규모 씬 오버헤드 최적화 (iterative traversal)
 2. **Plane shadow 최적화**: S4의 83.7M shadow tests 중 plane 4개 전수 검사 비중이 큼. Normal 기반 early reject 가능
 3. **SAH 기반 split**: 현재 midpoint split → Surface Area Heuristic으로 전환 시 트리 품질 개선 기대
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

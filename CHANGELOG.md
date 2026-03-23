@@ -122,9 +122,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - .rt 씬 파일 파서
 - 카메라/오브젝트 인터랙티브 조작
 - MiniLibX 윈도우 시스템
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

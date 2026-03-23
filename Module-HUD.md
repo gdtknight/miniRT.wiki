@@ -105,9 +105,3 @@ typedef struct s_hud_state
 
 Up / Down 키로 페이지 이동
 ```
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

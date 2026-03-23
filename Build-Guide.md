@@ -148,9 +148,3 @@ cat scenes/valid/valid_smoke_simple.rt
 # 메모리 검사 (Linux)
 valgrind --leak-check=full ./miniRT scenes/valid/valid_smoke_simple.rt
 ```
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

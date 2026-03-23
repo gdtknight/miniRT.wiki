@@ -119,9 +119,3 @@ is_in_shadow(scene, point, light_pos, bias)
 
 - Any-hit는 첫 번째 차폐 발견 시 즉시 종료하므로 일반 BVH 순회보다 빠름
 - BVH 경로에서는 plane이 BVH에 포함되지 않으므로 `check_plane_shadow()`로 별도 테스트
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

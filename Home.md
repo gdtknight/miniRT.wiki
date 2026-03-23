@@ -34,9 +34,3 @@ make
 ```
 
 조작법, 씬 파일 형식 등 자세한 내용은 각 Wiki 페이지를 참조하세요.
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

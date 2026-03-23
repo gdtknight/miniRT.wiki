@@ -135,9 +135,3 @@ BVH Tree (depth=0, axis=X)
 └── [R] depth=1, axis=Z
     └── LEAF: cy-1, cy-2
 ```
-
----
-
-**Version**: v2.4.0  
-**Last Updated**: 2026-03-23  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)
