@@ -24,15 +24,14 @@ Phong 조명 모델과 그림자 시스템을 담당하는 모듈입니다.
 1. 체커보드 hook: has_checker → checkerboard_color()로 hit->color 교체
 2. 범프맵 hook: bump_map → bump_perturb_normal()로 hit->normal 교란
 3. view_dir = normalize(camera.position - hit.point)
-4. adjust_samples(): 광원 수에 따라 소프트 섀도 샘플 동적 조절
-5. for each light in lights[0..light_count-1]:
+4. for each light in lights[0..light_count-1]:
    a. light_dir = normalize(light.position - hit.point)
    b. diffuse = max(0, dot(normal, light_dir))
    c. shadow_factor = calculate_shadow_factor(...)
+      (내부에서 ceil(samples / light_count) 로 광원 수 비례 조절)
    d. specular = pow(max(0, dot(reflect_dir, view_dir)), 32) × 0.5
    e. acc += (diffuse + specular) × (1 - shadow_factor) × brightness × light_color
-6. 원본 샘플 수 복원
-7. final_color = clamp(object.color × (ambient + acc), 0, 255)
+5. final_color = clamp(object.color × (ambient + acc), 0, 255)
 ```
 
 ### Specular 최적화
@@ -60,9 +59,9 @@ calculate_shadow_factor(scene, query, light_pos, config)
       │    └── offset_lut == NULL → generate_shadow_sample_offset() 폴백
       ├── sample_pos = light_pos + offset
       └── is_in_shadow(scene, biased_point, sample_pos, bias)
-           ├── BVH any-hit (objects >= threshold)
+           ├── BVH any-hit (objects > threshold)
            │    └── bvh_intersect_any()
-           └── brute-force (objects < threshold)
+           └── brute-force (objects <= threshold)
                 └── 모든 오브젝트 순회
 ```
 
@@ -83,7 +82,6 @@ for (i = 0; i < samples; i++)
 - Grid 기반 층화 샘플링으로 균일한 분포 보장
 - 매 shadow sample에서 삼각함수 호출 제거
 - `scene_destroy()` 시 LUT 메모리 해제
-- `set_shadow_samples()` 호출 시 LUT 재생성
 
 ---
 
@@ -121,3 +119,9 @@ is_in_shadow(scene, point, light_pos, bias)
 
 - Any-hit는 첫 번째 차폐 발견 시 즉시 종료하므로 일반 BVH 순회보다 빠름
 - BVH 경로에서는 plane이 BVH에 포함되지 않으므로 `check_plane_shadow()`로 별도 테스트
+
+---
+
+**Version**: v2.4.0  
+**Last Updated**: 2026-03-23  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

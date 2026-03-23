@@ -52,7 +52,7 @@ sudo apt-get install libx11-dev libxext-dev libbsd-dev
 ```bash
 make        # 빌드
 make clean  # 오브젝트 파일 삭제
-make fclean # 오브젝트 + 실행 파일 삭제
+make fclean # 오브젝트 + 실행 파일 + 라이브러리 정리
 make re     # 전체 재빌드
 ```
 
@@ -96,8 +96,8 @@ make re     # 전체 재빌드
 | 타겟 | 설명 |
 |------|------|
 | `all` | libft → MiniLibX → miniRT 순차 빌드 |
-| `clean` | 오브젝트 파일 삭제 (build/, MiniLibX, libft) |
-| `fclean` | clean + 실행 파일 삭제 |
+| `clean` | 오브젝트 파일 삭제 (build/) |
+| `fclean` | clean + 실행 파일 + MiniLibX/libft 정리 |
 | `re` | fclean → all |
 | `norm` | norminette 검사 (src/ + includes/) |
 
@@ -148,3 +148,9 @@ cat scenes/valid/valid_smoke_simple.rt
 # 메모리 검사 (Linux)
 valgrind --leak-check=full ./miniRT scenes/valid/valid_smoke_simple.rt
 ```
+
+---
+
+**Version**: v2.4.0  
+**Last Updated**: 2026-03-23  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

@@ -211,7 +211,7 @@ cy  0,-2,5  0,1,0  2  6  255,255,0
 
 ---
 
-## 제공되는 테스트 씬 (35개)
+## 제공되는 테스트 씬 (36개)
 
 `scenes/valid/` 디렉토리에 다양한 테스트 씬이 포함되어 있습니다:
 
@@ -223,3 +223,9 @@ cy  0,-2,5  0,1,0  2  6  255,255,0
 - `valid_camera_*.rt` — 카메라 설정 테스트 (FOV, 각도)
 - `valid_light_*.rt` — 조명 테스트 (밝기, 위치)
 - `valid_transform_*.rt` — 변환 테스트 (이동, 회전, 리사이즈)
+
+---
+
+**Version**: v2.4.0  
+**Last Updated**: 2026-03-23  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

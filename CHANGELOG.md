@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-03
+
+### Refactored
+- **Input module split**: `input_dispatch.c`, `input_camera.c`, `input_objects.c`, `input_resize.c`, `input_rotate.c` moved from `src/window/` to `src/input/`
+- **Metrics module split**: `metrics_*.c` moved from `src/render/` to `src/metrics/`
+- **File renames**: `trace.c` → `render_trace.c`, `camera.c` → `render_camera.c`, `intersect_cyl_new.c` → `intersect_cylinder.c`, `vector.c` → `vec3.c`, `bounds.c` → `aabb_bounds.c`
+- **Dead code removal**: Removed pixel_timing module, unused `handle_key_release`, dead HUD files
+- **Main refactoring**: Extracted `init_scene` and `load_bump_maps` helpers
+
+### Fixed
+- **Linux cleanup**: Added `mlx_destroy_display` call for proper X11 cleanup
+- **Shadow sampling**: Fixed ceiling division for per-light sample adjustment
+- **Safety guards**: NaN guards in utils/bvh_vis, buffer overflow fixes in HUD, zero-normal safety in cylinder/cone intersection
+
+### Docs
+- Updated all docs/ module pages for file renames and module splits
+- Updated all wiki/ pages: key bindings, debounce FSM, resolution, multi-light, cone, bonus options
+
 ## [2.3.0] - 2026-02
 
 ### Added
@@ -55,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BVH Acceleration**: 기본 활성화, 복잡한 씬에서 2~10배 렌더링 가속
 - **Debounced Rendering**: 150ms 디바운스 타이머 기반 렌더링 최적화
 - **BVH Tree Visualization**: `--bvh-vis` 플래그로 BVH 트리 구조 콘솔 출력
-- **Unified Object Identifiers**: 일관된 오브젝트 식별자 체계 (sp-1, pl-1, cy-1)
+- **Unified Object Identifiers**: 일관된 오브젝트 식별자 체계 (sp-1, pl-1, cy-1, co-1)
 - `RENDER_RENDERING` 비트 플래그로 정확한 렌더 진행 추적
 
 ### Changed
@@ -104,3 +122,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - .rt 씬 파일 파서
 - 카메라/오브젝트 인터랙티브 조작
 - MiniLibX 윈도우 시스템
+
+---
+
+**Version**: v2.4.0  
+**Last Updated**: 2026-03-23  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

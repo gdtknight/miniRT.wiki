@@ -106,3 +106,9 @@ typedef struct s_line_reader
 - sp, pl, cy, co는 1개 이상 필요 (오브젝트 0개면 파싱 실패)
 - 빈 줄과 `#` 주석은 무시
 - 오브젝트 색상 뒤 `checker:R,G,B` / `bump:path.xpm` 보너스 옵션 허용
+
+---
+
+**Version**: v2.4.0  
+**Last Updated**: 2026-03-23  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)

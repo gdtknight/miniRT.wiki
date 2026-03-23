@@ -15,14 +15,10 @@ HUD(Head-Up Display) 오버레이와 키가이드를 담당하는 모듈입니�
 | `hud_scene.c` | 씬 정보 (카메라, 조명, 오브젝트 수) |
 | `hud_objects.c` | 오브젝트 목록 페이지네이션 |
 | `hud_obj_render.c` | 개별 오브젝트 정보 렌더링 |
-| `hud_performance.c` | 성능 메트릭 (FPS, 렌더 시간, BVH 통계) |
+| `hud_performance.c` | 성능 메트릭 (FPS, 렌더 시간, BVH 상태) |
 | `hud_text.c` | HUD dirty 마킹, vec3 포맷 출력 |
 | `hud_format.c` | 숫자/벡터 포맷팅 |
 | `hud_format_helpers.c` | 포맷 헬퍼 |
-| `hud_format_simple.c` | 간단한 포맷 유틸리티 |
-| `hud_color.c` | HUD 배경/텍스트 색상 |
-| `hud_color_extract.c` | 색상 추출 유틸리티 |
-| `hud_transparency.c` | 반투명 배경 렌더링 |
 | `hud_toggle.c` | HUD 토글 (H 키) |
 | `hud_navigation.c` | 페이지 네비게이션 |
 
@@ -33,7 +29,6 @@ HUD(Head-Up Display) 오버레이와 키가이드를 담당하는 모듈입니�
 | `keyguide_init.c` | 키가이드 초기화 |
 | `keyguide_render.c` | 키가이드 오버레이 렌더링 |
 | `keyguide_render_extra.c` | 추가 키 정보 렌더링 |
-| `keyguide_cleanup.c` | 키가이드 리소스 해제 |
 
 ---
 
@@ -62,10 +57,10 @@ typedef struct s_hud_state
 {
     int     visible;          // 표시 여부
     int     current_page;     // 현재 페이지
-    int     objects_per_page; // 페이지당 오브젝트 수
     int     total_pages;      // 전체 페이지 수
     int     dirty;            // 재렌더링 필요 여부
 }   t_hud_state;
+// 페이지당 오브젝트 수: #define HUD_OBJECTS_PER_PAGE 8 (hud.h)
 ```
 
 ---
@@ -74,11 +69,11 @@ typedef struct s_hud_state
 
 ### 씬 정보
 - 카메라 위치, 방향, FOV
-- 조명 위치, 밝기
-- 오브젝트 수 (sphere/plane/cylinder 별)
+- Ambient 비율, 색상
+- 조명 위치, 밝기, 색상
 
 ### 오브젝트 목록
-- 타입, ID, 위치, 크기/반지름
+- ID, 위치
 - 선택된 오브젝트 강조 표시
 - 페이지네이션 (오브젝트 수가 많을 때)
 
@@ -100,7 +95,7 @@ typedef struct s_hud_state
 
 ## 페이지네이션
 
-오브젝트 수가 `objects_per_page`를 초과하면 페이지 단위로 분할합니다:
+오브젝트 수가 `HUD_OBJECTS_PER_PAGE` (8)를 초과하면 페이지 단위로 분할합니다:
 
 ```
 전체 오브젝트: 40개
@@ -110,3 +105,9 @@ typedef struct s_hud_state
 
 Up / Down 키로 페이지 이동
 ```
+
+---
+
+**Version**: v2.4.0  
+**Last Updated**: 2026-03-23  
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.0/docs)
