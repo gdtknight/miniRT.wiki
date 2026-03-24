@@ -1,26 +1,6 @@
 # miniRT Wiki
 
-C로 작성한 실시간 인터랙티브 레이트레이서. BVH 가속 구조, Phong 조명, 소프트 섀도우를 지원합니다.
-
----
-
-## 목차
-
-| 페이지 | 설명 |
-|--------|------|
-| [Architecture](Architecture) | 전체 아키텍처 및 렌더링 파이프라인 |
-| [Data-Structures](Data-Structures) | 핵심 자료구조 (t_scene, t_object, t_ray 등) |
-| [Module-Parser](Module-Parser) | .rt 파일 파서 모듈 |
-| [Module-Render](Module-Render) | 렌더링 루프 및 메트릭 수집 |
-| [Module-Spatial](Module-Spatial) | BVH 공간 가속 구조 |
-| [Module-Lighting](Module-Lighting) | Phong 조명 및 그림자 시스템 |
-| [Module-Ray](Module-Ray) | 광선-오브젝트 교차 판정 |
-| [Module-Window](Module-Window) | MiniLibX 윈도우 및 이벤트 |
-| [Module-HUD](Module-HUD) | HUD 오버레이 및 키가이드 |
-| [Scene-Format](Scene-Format) | .rt 씬 파일 상세 스펙 |
-| [Build-Guide](Build-Guide) | 빌드 및 설치 가이드 |
-| [Performance](Performance) | 벤치마크 결과 및 최적화 히스토리 |
-| [CHANGELOG](CHANGELOG) | 버전별 변경 이력 |
+C로 작성한 실시간 인터랙티브 레이트레이서. BVH 가속 구조, Phong 조명 모델, 소프트 섀도우, 카메라/오브젝트/광원 인터랙티브 조작을 지원합니다.
 
 ---
 
@@ -28,15 +8,68 @@ C로 작성한 실시간 인터랙티브 레이트레이서. BVH 가속 구조, 
 
 ```bash
 git clone --recursive https://github.com/gdtknight/miniRT.git
-cd miniRT
+sudo apt-get install libx11-dev libxext-dev libbsd-dev
 make
 ./miniRT scenes/valid/valid_smoke_simple.rt
 ```
 
-조작법, 씬 파일 형식 등 자세한 내용은 각 Wiki 페이지를 참조하세요.
+---
+
+## 주요 기능
+
+- 지오메트리 4종: 구(sphere), 평면(plane), 원기둥(cylinder), 원뿔(cone)
+- Phong 조명 모델 (ambient + diffuse + specular)
+- 소프트 섀도우 (4x4 스토캐스틱 샘플링, offset LUT 사전 계산)
+- BVH 가속 구조 (median split, plane 분리, any-hit shadow 가속)
+- 인터랙티브 조작: 카메라 이동/회전, 오브젝트 선택/이동/리사이즈/회전, 광원 이동
+- HUD 오버레이: 씬 정보, 성능 메트릭, 키가이드, 페이지네이션
+- 텍스처: 체커보드 패턴, XPM 범프맵
 
 ---
 
-**Version**: v2.5.0  
-**Last Updated**: 2026-03-24  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.5.0/docs)
+## 주요 조작키
+
+| 카테고리 | 키 | 동작 |
+|---------|-----|------|
+| 카메라 이동 | W / X / A / D / Q / Z | 전진 / 후진 / 좌 / 우 / 상승 / 하강 |
+| 카메라 회전 | E / C | 피치 위 / 아래 |
+| | 1 / 3 | 요 좌 / 우 |
+| 카메라 리셋 | S | 초기 위치 복원 |
+| 오브젝트 선택 | TAB | 다음 오브젝트 순환 |
+| 오브젝트 이동 | R/T, F/G, V/B | X, Y, Z축 |
+| 오브젝트 리사이즈 | Y / U | 반지름 -/+ |
+| | N / M | 높이 -/+ |
+| 오브젝트 회전 | I/J, O/K, P/L | X, Y, Z축 |
+| 광원 선택 | = | 다음 광원 순환 |
+| 광원 이동 | [ / ] , ; / ' , , / . | X, Y, Z축 |
+| UI | H | HUD 토글 |
+| | Up / Down | HUD 페이지 이동 |
+| | ESC | 종료 |
+
+---
+
+## 목차
+
+### 사용자 가이드
+- [빌드 및 실행](빌드-및-실행)
+- [씬 파일 형식](씬-파일-형식)
+- [인터랙티브 컨트롤](인터랙티브-컨트롤)
+
+### 설계 문서
+- [아키텍처](아키텍처)
+- [광선 교차 및 공간가속](광선-교차-및-공간가속)
+- [조명 그림자 시스템](조명-그림자-시스템)
+
+### 모듈 레퍼런스
+- [렌더링](모듈-렌더링)
+- [공간가속](모듈-공간가속)
+- [파서](모듈-파서)
+- [디스플레이 입력](모듈-디스플레이-입력)
+
+### 참고
+- [성능 최적화](성능-최적화)
+- [버전 히스토리](버전-히스토리)
+
+---
+
+**Version**: 2.4.0 | **Last Updated**: 2026-03
