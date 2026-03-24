@@ -37,6 +37,6 @@ make
 
 ---
 
-**Version**: v2.4.1  
+**Version**: v2.5.0  
 **Last Updated**: 2026-03-24  
-**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.4.1/docs)
+**Auto-generated from**: [docs/](https://github.com/gdtknight/miniRT/tree/v2.5.0/docs)
